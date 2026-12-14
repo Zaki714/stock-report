@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>盤後快訊 · 2026年12月14日．週一</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#1C1B19; --surface:#242220; --surface-2:#2B2925;
+    --text-primary:#EDE9E1; --text-secondary:#A39C8E; --text-muted:#726C60;
+    --red:#DB544A; --green:#4F9E71; --gold:#D9A441; --hairline:#3A362F;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--bg); color:var(--text-primary);
+       font-family:'Noto Sans TC',sans-serif; line-height:1.7;
+       -webkit-font-smoothing:antialiased;}
+  .page{max-width:640px; margin:0 auto; padding:48px 24px 64px;}
+  a{color:inherit;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  /* 台股慣例：紅漲綠跌。切勿套用美股配色，會讓人看反方向 */
+  .up{color:var(--red);} .down{color:var(--green);}
+  hr.divider{border:none; border-top:1px solid var(--hairline); margin:28px 0;}
+
+  .nav{display:flex; gap:18px; font-size:13px; color:var(--text-muted);
+       margin-bottom:28px; flex-wrap:wrap;}
+  .nav a{text-decoration:none; border-bottom:1px solid transparent; padding-bottom:2px;}
+  .nav a:hover,.nav a:focus-visible{color:var(--gold); border-bottom-color:var(--gold);}
+
+  .masthead-label{font-size:13px; color:var(--text-muted); margin-bottom:6px;}
+  .masthead-date{font-family:'Noto Serif TC',serif; font-weight:600; font-size:26px;}
+
+  .block h2{font-family:'Noto Serif TC',serif; font-weight:600;
+            font-size:20px; margin-bottom:16px;}
+  .commentary{font-size:15px; color:var(--text-secondary); line-height:1.8;}
+
+  .tag{font-size:12px; padding:3px 9px; border-radius:100px; white-space:nowrap;}
+  .tag.confidence-high{background:rgba(217,164,65,.16); color:var(--gold);}
+  .tag.confidence-mid{background:rgba(163,156,142,.16); color:var(--text-secondary);}
+  .tag.confidence-low{background:rgba(114,108,96,.16); color:var(--text-muted);}
+  .tag.verdict-real{background:rgba(79,158,113,.16); color:var(--green);}
+  .tag.verdict-watch{background:rgba(219,84,74,.16); color:var(--red);}
+  .tag.watchlist{background:rgba(217,164,65,.2); color:var(--gold);}
+
+  footer.site-footer{margin-top:44px; padding-top:20px;
+                     border-top:1px solid var(--hairline);}
+  footer.site-footer p{font-size:12.5px; color:var(--text-muted);
+                       margin-bottom:6px; line-height:1.6;}
+
+  @media (max-width:480px){
+    .page{padding:36px 18px 56px;}
+    .masthead-date{font-size:22px;}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important;}}
+
+  .hero{margin-top:8px; padding-bottom:28px;}
+  .hero-eyebrow{font-size:14px; color:var(--text-secondary); margin-bottom:8px;}
+  .hero-number{font-family:'JetBrains Mono',monospace; font-size:52px;
+               font-weight:500; letter-spacing:-.01em;}
+  .hero-change{font-family:'JetBrains Mono',monospace; font-size:18px; margin-left:14px;}
+  .hero-stats{display:flex; gap:32px; margin-top:18px; flex-wrap:wrap;}
+  .hero-stats .stat-item{display:flex; flex-direction:column; gap:4px;}
+  .hero-stats .label{font-size:13px; color:var(--text-muted);}
+  .hero-stats .value{font-family:'JetBrains Mono',monospace; font-size:16px;}
+
+  .watch-hits{background:rgba(217,164,65,.08); border-left:2px solid var(--gold);
+              border-radius:0 6px 6px 0; padding:14px 18px; margin-bottom:28px;}
+  .watch-hits .wh-label{font-size:12.5px; color:var(--gold); margin-bottom:8px;}
+  .watch-hits .wh-item{font-size:14.5px; color:var(--text-secondary); margin-bottom:4px;}
+  .watch-hits .wh-item strong{color:var(--text-primary); font-weight:500;}
+
+  .stat-grid{display:grid; grid-template-columns:repeat(2,1fr);
+             gap:14px 24px; margin-bottom:18px;}
+  .stat-grid .stat{display:flex; justify-content:space-between; align-items:baseline;
+                   border-bottom:1px solid var(--hairline); padding-bottom:8px;}
+  .stat-label{font-size:14px; color:var(--text-secondary);}
+  .stat-value{font-family:'JetBrains Mono',monospace; font-size:15px;}
+
+  .inst-row{display:flex; align-items:center; gap:12px; margin-bottom:10px; font-size:14px;}
+  .inst-row .inst-name{width:56px; color:var(--text-secondary); flex-shrink:0;}
+  .inst-row .bar-track{flex:1; height:6px; background:var(--surface-2);
+                       border-radius:3px; position:relative; overflow:hidden;}
+  .inst-row .bar-fill{position:absolute; top:0; bottom:0; border-radius:3px;}
+  .inst-row .bar-fill.up{background:var(--red); left:50%;}
+  .inst-row .bar-fill.down{background:var(--green); right:50%;}
+  .inst-row .inst-value{width:88px; text-align:right;
+                        font-family:'JetBrains Mono',monospace; flex-shrink:0;}
+
+  .theme-entry{border-left:2px solid var(--gold); padding:4px 0 4px 18px; margin-bottom:22px;}
+  .theme-entry:last-child{margin-bottom:0;}
+  .theme-header{display:flex; justify-content:space-between; align-items:baseline;
+                gap:12px; margin-bottom:8px; flex-wrap:wrap;}
+  .theme-name{font-family:'Noto Serif TC',serif; font-weight:600; font-size:17px;}
+  .theme-desc{font-size:14.5px; color:var(--text-secondary); margin-bottom:8px;}
+  .theme-meta{display:flex; justify-content:space-between; align-items:center;
+              font-size:13.5px; color:var(--text-muted); flex-wrap:wrap; gap:8px;}
+  .theme-link{font-size:13px; color:var(--gold); text-decoration:none;
+              display:inline-block; margin-top:8px;}
+  .theme-link:hover{text-decoration:underline;}
+
+  .darkhorse-entry{background:var(--surface); border-left:2px solid var(--red);
+                   border-radius:0 6px 6px 0; padding:16px 18px; margin-bottom:14px;}
+  .darkhorse-name{font-family:'Noto Serif TC',serif; font-weight:600;
+                  font-size:17px; margin-bottom:10px;}
+  .darkhorse-grid{display:grid; grid-template-columns:1fr 1fr;
+                  gap:8px 20px; font-size:13.5px; margin-bottom:12px;}
+  .darkhorse-grid .dh-label{color:var(--text-muted);}
+  .darkhorse-grid .dh-value{font-family:'JetBrains Mono',monospace;}
+  .darkhorse-note{font-size:13.5px; color:var(--text-secondary);
+                  border-top:1px solid var(--hairline); padding-top:10px;}
+
+  .tech-table{width:100%; border-collapse:collapse;}
+  .tech-table th{text-align:left; font-size:12.5px; font-weight:400;
+                 color:var(--text-muted); padding-bottom:10px;
+                 border-bottom:1px solid var(--hairline);}
+  .tech-table td{padding:12px 0; border-bottom:1px solid var(--hairline);
+                 font-size:14.5px; vertical-align:top;}
+  .tech-table tr:last-child td{border-bottom:none;}
+  .signal-bull{color:var(--red);} .signal-warn{color:var(--gold);}
+  .signal-neutral{color:var(--text-secondary);} .signal-bear{color:var(--green);}
+  .t-note{color:var(--text-muted); font-size:13px;}
+
+  .call-item{display:flex; justify-content:space-between; gap:12px;
+             padding:10px 0; border-bottom:1px solid var(--hairline); font-size:14px;}
+  .call-item:last-child{border-bottom:none;}
+  .call-note{color:var(--text-muted); font-size:13px;}
+
+  .chart-wrap{margin:12px 0 4px;}
+  .theme-kw{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;}
+  .theme-kw span{font-size:11.5px; color:var(--text-muted);
+                 background:var(--surface-2); border-radius:100px; padding:2px 9px;}
+  .theme-signal{font-size:13px; color:var(--text-secondary); margin-top:6px;}
+  .conf-spark{margin-top:6px;}
+
+  .weekly-box{background:var(--surface); border-radius:8px; padding:20px 22px; margin-bottom:28px;}
+  .weekly-box .wb-label{font-size:12.5px; color:var(--gold); margin-bottom:10px;}
+  .weekly-box .wb-headline{font-family:'Noto Serif TC',serif; font-size:18px;
+                           font-weight:600; margin-bottom:12px;}
+  .weekly-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:10px 20px;
+               font-size:13.5px; margin-bottom:8px;}
+  .weekly-grid .wg-label{color:var(--text-muted);}
+  .weekly-grid .wg-value{font-family:'JetBrains Mono',monospace;}
+
+  .idx-card-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+                 gap:14px; margin-bottom:24px;}
+  .idx-card{background:var(--surface); border-radius:8px; padding:16px 18px;}
+  .idx-card-name{font-size:13px; color:var(--text-secondary); margin-bottom:6px;}
+  .idx-card-close{font-family:'JetBrains Mono',monospace; font-size:22px; font-weight:500;}
+  .idx-card-change{font-family:'JetBrains Mono',monospace; font-size:12.5px; margin-top:3px;}
+  .idx-card-spark{margin-top:8px; line-height:0;}
+  .idx-card-spark svg{width:100%; height:28px;}
+
+  .news-item{padding:10px 0; border-bottom:1px solid var(--hairline); font-size:14px;}
+  .news-item:last-child{border-bottom:none;}
+  .news-item .news-source{color:var(--text-muted); font-size:12.5px; margin-right:8px;}
+
+  .rank-group-label{font-family:'Noto Serif TC',serif; font-weight:600; font-size:15px;
+                    margin:24px 0 4px; padding-top:16px; border-top:1px solid var(--hairline);}
+  .rank-group-label:first-of-type{margin-top:0; padding-top:0; border-top:none;}
+  .rank-sub{font-size:13px; color:var(--gold); margin:14px 0 8px;}
+  .rank-sub:first-child{margin-top:0;}
+  .rank-table{width:100%; border-collapse:collapse; margin-bottom:8px;}
+  .rank-table td{padding:9px 0; border-bottom:1px solid var(--hairline); font-size:14px;}
+  .rank-table tr:last-child td{border-bottom:none;}
+  .rank-table td:last-child{text-align:right; font-family:'JetBrains Mono',monospace;}
+  .rank-etf-tag{font-size:10.5px; color:var(--text-muted); border:1px solid var(--hairline);
+                border-radius:4px; padding:1px 5px; margin-left:6px;}
+
+  @media (max-width:480px){
+    .hero-number{font-size:40px;}
+    .stat-grid,.darkhorse-grid{grid-template-columns:1fr;}
+    .idx-card-grid{grid-template-columns:repeat(2,1fr);}
+  }
+
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="nav">
+    <a href="../index.html">最新</a>
+    <a href="../archive.html">歷史報告</a>
+    <a href="../themes.html">題材知識庫</a>
+  </nav>
+
+  
+<header>
+  <div class="masthead-label">盤後快訊 · 早報 · 國際盤摘要 + 上週回顧</div>
+  <h1 class="masthead-date">2026年12月14日．週一</h1>
+</header>
+
+
+
+
+
+
+
+
+<div class="weekly-box">
+  <div class="wb-label">上週回顧 · 2026-12-08 ～ 2026-12-11（4 個交易日）</div>
+  <div class="wb-headline">
+    加權指數週<span class="down">
+        跌 0.02%</span></div>
+  <div class="chart-wrap"><svg viewBox="0 0 560 200" width="100%" preserveAspectRatio="xMidYMid meet" role="img" style="max-width:560px;height:auto"><polygon points="28.0,172.0 28.0,65.9 196.0,28.0 364.0,172.0 532.0,68.5 532.0,172.0" fill="var(--green)" opacity="0.10"/><polyline points="28.0,65.9 196.0,28.0 364.0,172.0 532.0,68.5" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="28.0" cy="65.9" r="2.5" fill="var(--green)"/><circle cx="196.0" cy="28.0" r="2.5" fill="var(--green)"/><circle cx="364.0" cy="172.0" r="2.5" fill="var(--green)"/><circle cx="532.0" cy="68.5" r="2.5" fill="var(--green)"/><text x="28.0" y="16" fill="var(--text-secondary)" font-size="11">38886.3</text><text x="532.0" y="16" fill="var(--green)" font-size="11" text-anchor="end">38880.1</text><text x="28.0" y="192.0" fill="var(--text-muted)" font-size="10" text-anchor="middle">12-08</text><text x="364.0" y="192.0" fill="var(--text-muted)" font-size="10" text-anchor="middle">12-10</text><text x="532.0" y="192.0" fill="var(--text-muted)" font-size="10" text-anchor="middle">12-11</text></svg></div>
+  <div class="weekly-grid">
+    <div class="wg-label">外資單週合計</div>
+    <div class="wg-value down">-796.8 億</div>
+    <div class="wg-label">投信單週合計</div>
+    <div class="wg-value down">-78.2 億</div>
+    
+    <div class="wg-label">最強一日</div>
+    <div class="wg-value up">12-11　+0.64%</div>
+    
+    
+    <div class="wg-label">最弱一日</div>
+    <div class="wg-value down">12-08　-5.07%</div>
+    
+  </div>
+</div>
+
+
+
+<section class="block">
+  <h2>國際盤摘要</h2>
+  
+  <div class="idx-card-grid">
+    
+<div class="idx-card">
+  <div class="idx-card-name">道瓊</div>
+  <div class="idx-card-close mono">48,993.88</div>
+  <div class="idx-card-change mono down">
+    ▼ 154.71（-0.31%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.3 8.7,3.0 14.4,7.6 20.1,12.8 25.8,16.3 31.5,23.1 37.2,29.0 42.9,20.0 48.6,17.4 54.3,16.4 60.0,12.7 65.7,12.4 71.4,11.7 77.1,9.7 82.8,10.4 88.5,12.8 94.2,14.9 99.9,13.0 105.6,13.0 111.3,22.8 117.0,23.8" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="idx-card">
+  <div class="idx-card-name">那斯達克</div>
+  <div class="idx-card-close mono">23,587.96</div>
+  <div class="idx-card-change mono up">
+    ▲ 253.62（+1.09%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.0 8.7,5.2 14.4,11.1 20.1,12.8 25.8,11.9 31.5,17.1 37.2,29.0 42.9,15.1 48.6,18.4 54.3,19.8 60.0,14.7 65.7,11.4 71.4,8.4 77.1,9.4 82.8,8.6 88.5,14.2 94.2,17.6 99.9,15.7 105.6,15.3 111.3,22.2 117.0,19.8" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="idx-card">
+  <div class="idx-card-name">S&amp;P 500</div>
+  <div class="idx-card-close mono">7,066.17</div>
+  <div class="idx-card-change mono up">
+    ▲ 19.60（+0.28%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.0 8.7,4.2 14.4,9.7 20.1,12.6 25.8,13.2 31.5,18.9 37.2,29.0 42.9,16.5 48.6,17.9 54.3,18.6 60.0,14.2 65.7,12.4 71.4,10.2 77.1,10.3 82.8,10.1 88.5,14.3 94.2,17.1 99.9,15.8 105.6,15.7 111.3,23.8 117.0,23.1" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="idx-card">
+  <div class="idx-card-name">費半 SOX</div>
+  <div class="idx-card-close mono">9,167.84</div>
+  <div class="idx-card-change mono up">
+    ▲ 372.89（+4.24%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.0 8.7,7.5 14.4,14.1 20.1,13.7 25.8,13.6 31.5,16.5 37.2,29.0 42.9,14.4 48.6,23.7 54.3,24.5 60.0,19.4 65.7,16.2 71.4,10.7 77.1,13.9 82.8,9.3 88.5,17.2 94.2,21.8 99.9,22.5 105.6,18.8 111.3,24.2 117.0,19.6" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+  </div>
+  
+  
+  <div class="stat-label" style="margin-bottom:10px">海外 ADR</div>
+  <div class="idx-card-grid">
+    
+<div class="idx-card">
+  <div class="idx-card-name">台積電 ADR</div>
+  <div class="idx-card-close mono">330.97</div>
+  <div class="idx-card-change mono up">
+    ▲ 6.71（+2.07%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.0 8.7,5.0 14.4,12.6 20.1,16.7 25.8,15.8 31.5,19.0 37.2,29.0 42.9,15.6 48.6,19.9 54.3,21.9 60.0,18.6 65.7,15.0 71.4,11.1 77.1,13.4 82.8,11.8 88.5,17.1 94.2,22.4 99.9,23.3 105.6,22.2 111.3,27.0 117.0,25.0" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="idx-card">
+  <div class="idx-card-name">聯電 ADR</div>
+  <div class="idx-card-close mono">13.14</div>
+  <div class="idx-card-change mono up">
+    ▲ 0.08（+0.61%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.0 8.7,5.5 14.4,12.9 20.1,14.3 25.8,15.6 31.5,19.5 37.2,29.0 42.9,12.6 48.6,19.5 54.3,21.0 60.0,19.2 65.7,16.7 71.4,11.0 77.1,15.6 82.8,12.0 88.5,16.4 94.2,20.4 99.9,19.9 105.6,17.9 111.3,21.9 117.0,21.3" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+<div class="idx-card">
+  <div class="idx-card-name">日月光 ADR</div>
+  <div class="idx-card-close mono">31.20</div>
+  <div class="idx-card-change mono down">
+    ▼ 0.02（-0.06%）
+  </div>
+  <div class="idx-card-spark"><svg viewBox="0 0 120 32" width="120" height="32" role="img" aria-hidden="true"><polyline points="3.0,3.0 8.7,4.9 14.4,12.1 20.1,14.6 25.8,12.8 31.5,18.0 37.2,29.0 42.9,14.4 48.6,21.1 54.3,20.6 60.0,15.8 65.7,10.8 71.4,5.5 77.1,9.0 82.8,4.6 88.5,8.5 94.2,13.7 99.9,14.0 105.6,11.6 111.3,16.2 117.0,16.2" fill="none" stroke="var(--green)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+</div>
+
+  </div>
+  
+  
+  <div class="stat-grid">
+    
+    <div class="stat"><span class="stat-label">美元指數</span>
+      <span class="stat-value mono">105.7（+0.22%）</span></div>
+    
+    <div class="stat"><span class="stat-label">西德州原油</span>
+      <span class="stat-value mono">78.3（+1.46%）</span></div>
+    
+    <div class="stat"><span class="stat-label">黃金</span>
+      <span class="stat-value mono">3,710.2（-0.89%）</span></div>
+    
+  </div>
+  
+  
+</section>
+<hr class="divider">
+
+
+
+
+
+<section class="block">
+  <h2>台股早報重點新聞</h2>
+  
+  <div class="news-item">
+    <span class="news-source">Yahoo新聞</span>台積電最一單灌進4679張誰買的？台股反彈踢鐵板 AI表現黯淡、「這類股」領漲 - Yahoo新聞
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">自由時報</span>直言台積電變美積電「荒謬」 吳誠文：先進製程必然根留台灣 - 自由時報
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">Yahoo新聞</span>台股盤中狂飆近千點卻腿軟！外資大買、空單急撤 專家看傻眼：誰在賣？ - Yahoo新聞
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">Yahoo新聞</span>單週賣超1,298億！外資持續提款 新歡舊愛「前三名」曝光 - Yahoo新聞
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">CMoney投資網誌</span>【即時新聞】南亞(1303)股價重挫9.44% 收201.5元拖累台股大盤46.4點！ - CMoney投資網誌
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">鏡週刊Mirror Media</span>外資持續提款！新歡舊愛「前三名」曝光 - 鏡週刊Mirror Media
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">FTNN 新聞網</span>外資大撤退！台股市「遭撤資1120億美元」 韓股更慘...觸發Sidecar機制逾60次破金融海嘯紀錄 - FTNN 新聞網
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">三立新聞</span>台股漲點吐回八成！外資反手買超249億 爆買「這檔」近7萬張 - 三立新聞
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">永豐金證券</span>費半強彈逾4%激勵台股收復3萬7、外資回補約略249億！資安航空齊噴，營收創高模範生鎖定 智邦 世芯-KY 奇鋐 - 永豐金證券
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">CMoney</span>2303 聯電 - 12/14 外資買賣超- 股市爆料同學會 - CMoney
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">Yahoo股市</span>外資空單大減8069口 現貨買超249億 專家傻眼了：誰在賣？ - Yahoo股市
+  </div>
+  
+  <div class="news-item">
+    <span class="news-source">UDN</span>外資連賣7天終回頭！台積電買超2,186張 成交值奪冠、撐起大盤325點 - UDN
+  </div>
+  
+</section>
+<hr class="divider">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <footer class="site-footer">
+    <p>資料來源：TWSE、公開資訊觀測站、國際財經資料源　·　產出時間 2026-12-14 18:24</p>
+    <p>本頁面為系統自動生成之市場資訊整理，僅供個人研究參考，不構成投資建議。</p>
+  </footer>
+</div>
+</body>
+</html>
